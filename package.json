@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "mail": "node mail.js",
     "trans": "node trans.js",
     "codegen": "node codegen.mjs",
     "migrate": "migrate-mongo up",
