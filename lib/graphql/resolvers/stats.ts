@@ -90,6 +90,14 @@ export default async function resolver(_parent: any, query: QueryStatsArgs, cont
             pipeline.push({$match: {'poll._id': query.poll}})
         }
 
+        // The result is returned as JSON, bypassing field-level checks:
+        // never include poll or school secrets.
+        pipeline.push({$project: {
+            'poll.secret': 0,
+            'poll.adminSecret': 0,
+            'poll.school.reportSecret': 0,
+        }})
+
         const collection = await getCollection("entries")
         const entries = await collection.aggregate(pipeline).toArray()
         const data: IStats = await aggregate(entries as IEntryWithPoll[], filters)
@@ -117,8 +125,6 @@ interface IPostPoll {
 
 interface IGetPoll extends IPostPoll {
     _id: string,
-    secret: string,
-    adminSecret?: string,
     entriesCount: number,
     date: string,
     school?: {
@@ -155,7 +161,6 @@ interface IPostSchool {
     name: string,
     city: string,
     city_fu: string,
-    reportSecret?: string,
 }
 
 interface IGetSchool extends IPostSchool {

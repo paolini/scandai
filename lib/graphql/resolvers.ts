@@ -6,11 +6,28 @@ import {polls, poll, newPoll, deletePoll, openPoll, closePoll, pollCreateAdminSe
 import {translations, postTranslation} from './resolvers/translations'
 import submit from './resolvers/submit'
 import {users, profile, setProfile, newUser, patchUser, deleteUser} from './resolvers/users'
-import { Resolvers } from '@/generated/graphql'
+import { Resolvers, PollResolvers, SchoolResolvers } from '@/generated/graphql'
 import {schools,school,newSchool,patchSchool,schoolCreateSecret,schoolRemoveSecret} from './resolvers/schools'
 import {dict,addDict} from './resolvers/dict'
 import {entry, entries, deleteEntry} from './resolvers/entry'
 import { sharedReport, sharedReports, createSharedReport, revokeSharedReport } from './resolvers/sharedReports'
+
+// Secrets grant access without authentication: only those who manage
+// the poll or the school may read them.
+const pollResolvers: Pick<PollResolvers<Context>, 'adminSecret'> = {
+  adminSecret: (parent: any, _args, { user }) => {
+    if (!user) return null
+    // createdBy is an ObjectId or, after POLL_PIPELINE, a user document
+    const ownerId = parent.createdBy?._id ?? parent.createdBy
+    const isOwner = !!ownerId && user._id.equals(ownerId)
+    return (user.isAdmin || isOwner) ? parent.adminSecret ?? null : null
+  },
+}
+
+const schoolResolvers: Pick<SchoolResolvers<Context>, 'reportSecret'> = {
+  reportSecret: (parent, _args, { user }) =>
+    user?.isAdmin ? parent.reportSecret ?? null : null,
+}
 
 export const resolvers = {
   ObjectId: ObjectIdType,
@@ -73,6 +90,10 @@ export const resolvers = {
 
     deleteEntry,
   },
+
+  // codegen's avoidOptionals requires every field: assert the partial maps
+  Poll: pollResolvers as Partial<PollResolvers<Context>> as PollResolvers<Context>,
+  School: schoolResolvers as Partial<SchoolResolvers<Context>> as SchoolResolvers<Context>,
 
   Account: {
     provider: (parent: any) => parent.provider || null,
