@@ -1,6 +1,6 @@
 import { Bar } from "react-chartjs-2"
 
-import { IMapLanguageToAgeQuestionStat } from '@/pages/api/graphql/resolvers/stats'
+import { IMapLanguageToAgeQuestionStat } from '@/lib/graphql/resolvers/stats'
 import questionary from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 

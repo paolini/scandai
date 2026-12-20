@@ -16,7 +16,7 @@ async function generate() {
     pluginMap: { typescript, 'typescript-resolvers': typescriptResolvers },
     config: {
       useIndexSignature: true,
-      contextType: '../pages/api/graphql/types#Context',
+      contextType: '../lib/graphql/types#Context',
       avoidOptionals: true,
       // Preserve the custom-scalar behavior of the previous generator.
       defaultScalarType: 'any',

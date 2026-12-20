@@ -1,4 +1,4 @@
-import type { IStats } from '@/pages/api/graphql/resolvers/stats'
+import type { IStats } from '@/lib/graphql/resolvers/stats'
 
 function filenamePart(value: string) {
     return value.normalize('NFD')

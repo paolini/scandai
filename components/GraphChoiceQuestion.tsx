@@ -3,7 +3,7 @@ import { assert } from '@/lib/assert'
 
 import { 
     IChoiceQuestionStat,
-} from '@/pages/api/graphql/resolvers/stats'
+} from '@/lib/graphql/resolvers/stats'
 import { IReportElement } from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 

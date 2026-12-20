@@ -1,7 +1,7 @@
 import { Bar } from "react-chartjs-2"
 import { assert } from '@/lib/assert'
 
-import { IChooseLanguageQuestionStat } from '@/pages/api/graphql/resolvers/stats'
+import { IChooseLanguageQuestionStat } from '@/lib/graphql/resolvers/stats'
 import questionary, { IReportElement } from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 

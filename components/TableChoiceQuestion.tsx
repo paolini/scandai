@@ -1,5 +1,5 @@
 import { Table } from 'react-bootstrap'
-import { IChoiceQuestionStat } from '@/pages/api/graphql/resolvers/stats'
+import { IChoiceQuestionStat } from '@/lib/graphql/resolvers/stats'
 import { useTrans } from "@/lib/trans"
 
 type T = (s:string) => string

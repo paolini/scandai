@@ -9,7 +9,7 @@ import { Table, Button } from 'react-bootstrap'
 import { formatDate, currentSchoolYear } from '@/lib/utils'
 import useReportFilters from '@/lib/useReportFilters'
 
-import { IStats } from '@/pages/api/graphql/resolvers/stats'
+import { IStats } from '@/lib/graphql/resolvers/stats'
 export default function StatsFilter({fields, schools, polls, classes}:{
     fields: string[],
     schools: School[],

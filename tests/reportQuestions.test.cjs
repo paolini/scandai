@@ -34,7 +34,7 @@ function fixture(entries) {
         return module.exports
     }
     return {
-        resolver: load(path.join(root, 'pages/api/graphql/resolvers/stats.ts')).default,
+        resolver: load(path.join(root, 'lib/graphql/resolvers/stats.ts')).default,
         questionary: load(path.join(root, 'lib/questionary.ts')).default,
     }
 }

@@ -3,9 +3,9 @@ import { startServerAndCreateNextHandler } from '@as-integrations/next'
 import type { NextRequest } from "next/server"
 import { ObjectId } from "mongodb"
 
-import { Context } from './types'
-import { resolvers } from './resolvers'
-import { typeDefs } from './typedefs'
+import { Context } from '@/lib/graphql/types'
+import { resolvers } from '@/lib/graphql/resolvers'
+import { typeDefs } from '@/lib/graphql/typedefs'
 import type { MongoUser } from '@/lib/mongodb'
 import { auth } from '@/lib/auth'
 import { fromNodeHeaders } from 'better-auth/node'

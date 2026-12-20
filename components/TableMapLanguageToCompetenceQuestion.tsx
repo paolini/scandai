@@ -1,6 +1,6 @@
 import { Table } from 'react-bootstrap'
 
-import { IMapLanguageToCompetenceQuestionStat } from '@/pages/api/graphql/resolvers/stats'
+import { IMapLanguageToCompetenceQuestionStat } from '@/lib/graphql/resolvers/stats'
 import questionary, { extractLevels } from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 

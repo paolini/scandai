@@ -3,7 +3,7 @@ import { useQuery, gql } from '@apollo/client'
 import { Button } from 'react-bootstrap'
 import Link from 'next/link'
 
-import { IStats } from '@/pages/api/graphql/resolvers/stats'
+import { IStats } from '@/lib/graphql/resolvers/stats'
 import questionary from '@/lib/questionary'
 import { reportFilename } from '@/lib/reportFilename'
 import Error from '@/components/Error'

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react"
 import { Table } from 'react-bootstrap'
 import { assert } from '@/lib/assert'
 
-import { IStats, IQuestionStat} from '@/pages/api/graphql/resolvers/stats'
+import { IStats, IQuestionStat} from '@/lib/graphql/resolvers/stats'
 import questionary, { trans, IReportBlockElement, IReportQuestionElement } from '@/lib/questionary'
 import { IReportElement } from '@/lib/questionary'
 import Error from '@/components/Error'

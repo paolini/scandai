@@ -1,7 +1,7 @@
 import { Radar } from "react-chartjs-2"
 import { Table } from 'react-bootstrap'
 
-import {  IMapLanguageToCompetenceQuestionStat } from '@/pages/api/graphql/resolvers/stats'
+import {  IMapLanguageToCompetenceQuestionStat } from '@/lib/graphql/resolvers/stats'
 import questionary, { trans, IReportTableElement } from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 import Item from "./Item"

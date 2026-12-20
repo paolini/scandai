@@ -4,7 +4,7 @@ import questionary from '@/lib/questionary'
 
 import { 
     IPreferredLanguageCount,
-} from '@/pages/api/graphql/resolvers/stats'
+} from '@/lib/graphql/resolvers/stats'
 import { useTrans } from "@/lib/trans"
 import Item from "./Item"
 

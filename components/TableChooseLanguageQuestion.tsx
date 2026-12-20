@@ -2,7 +2,7 @@ import { Table } from 'react-bootstrap'
 
 import { 
     IChooseLanguageQuestionStat, 
-} from '@/pages/api/graphql/resolvers/stats'
+} from '@/lib/graphql/resolvers/stats'
 import questionary from '@/lib/questionary'
 import { useTrans } from "@/lib/trans"
 

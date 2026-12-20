@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 import { assert } from '@/lib/assert'
 
-import questionary, { IQuestion, extractLevels, languageNames } from '../../../../lib/questionary'
+import questionary, { IQuestion, extractLevels, languageNames } from '@/lib/questionary'
 import { schoolYearMatch } from '@/lib/utils'
 import { Context } from '../types'
 import { getCollection, getDictCollection } from '@/lib/mongodb'
