@@ -71,6 +71,13 @@ jobs:
         tags: paolini/scandai:latest , paolini/scandai:${{ github.ref_name }} , paolini/scandai:${{ github.ref_name }}_${{ env.VERSION }} 
 #        tags: ${{ steps.meta.outputs.tags }}
 #        labels: ${{ steps.meta.outputs.labels }}
+    # Record the runner's public IP: the VPS firewall sometimes drops
+    # connections from GitHub runners, and this lets us match its logs.
+    - name: Show runner public IP
+      if: ${{ steps.docker_build.outcome == 'success' }}
+      run: |
+        IP=$(curl -s -m 10 https://api.ipify.org || true)
+        echo "runner public IP: ${IP:-unknown} at $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_STEP_SUMMARY"
     - name: Notify WUD of published image
       if: ${{ steps.docker_build.outcome == 'success' }}
       env:
